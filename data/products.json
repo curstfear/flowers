@@ -1,0 +1,420 @@
+[
+ {
+  "id": "limonnaya-roshcha",
+  "name": "Лимонная роща",
+  "brand": "Сорок трав",
+  "group": "fresh",
+  "who": "any",
+  "power": 1,
+  "top": [
+   "lemon"
+  ],
+  "heart": [
+   "ginger"
+  ],
+  "base": [
+   "cedar"
+  ],
+  "feel": "Как растереть в пальцах лимонную корку",
+  "text": "Бодрый утренний аромат. Сначала яркая цедра, потом чуть острый имбирь и сухое дерево.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 2400
+   },
+   {
+    "ml": 50,
+    "price": 3600
+   },
+   {
+    "ml": 100,
+    "price": 5800
+   }
+  ],
+  "photo": "data/photos/limonnaya-roshcha.webp",
+  "white": true,
+  "hue": 97,
+  "k": 1
+ },
+ {
+  "id": "roza-v-shyolke",
+  "name": "Роза в шёлке",
+  "brand": "Дом Ветровых",
+  "group": "floral",
+  "who": "her",
+  "power": 2,
+  "top": [
+   "lychee"
+  ],
+  "heart": [
+   "rose"
+  ],
+  "base": [
+   "amber"
+  ],
+  "feel": "Садовая роза и сочная ягода",
+  "text": "Нежный, но не приторный. Роза здесь живая, с кислинкой личи, а к вечеру становится тёплой.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 3900
+   },
+   {
+    "ml": 50,
+    "price": 5900
+   },
+   {
+    "ml": 100,
+    "price": 8900
+   }
+  ],
+  "photo": "data/photos/roza-v-shyolke.webp",
+  "white": true,
+  "hue": 4,
+  "k": 1
+ },
+ {
+  "id": "yantar",
+  "name": "Янтарь",
+  "brand": "Дом Ветровых",
+  "group": "warm",
+  "who": "any",
+  "power": 3,
+  "top": [
+   "pear"
+  ],
+  "heart": [
+   "amber"
+  ],
+  "base": [
+   "vanilla"
+  ],
+  "feel": "Нагретая солнцем смола",
+  "text": "Густой золотистый аромат для прохладных дней. Долго держится на шарфе и пальто.",
+  "volumes": [
+   {
+    "ml": 50,
+    "price": 5400
+   },
+   {
+    "ml": 100,
+    "price": 8200
+   }
+  ],
+  "photo": "data/photos/yantar.webp",
+  "white": false,
+  "hue": 58,
+  "k": 1
+ },
+ {
+  "id": "tikhaya-voda",
+  "name": "Тихая вода",
+  "brand": "Сорок трав",
+  "group": "fresh",
+  "who": "him",
+  "power": 1,
+  "top": [
+   "salt",
+   "lemon"
+  ],
+  "heart": [
+   "lavender"
+  ],
+  "base": [
+   "cedar"
+  ],
+  "feel": "Морской воздух рано утром",
+  "text": "Прозрачный и чистый. Подойдёт тем, кто не любит сладкое и резкое.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 2300
+   },
+   {
+    "ml": 50,
+    "price": 3400
+   },
+   {
+    "ml": 100,
+    "price": 5200
+   }
+  ],
+  "photo": "data/photos/tikhaya-voda.webp",
+  "white": false,
+  "hue": 226,
+  "k": 1
+ },
+ {
+  "id": "lavandovyy-vecher",
+  "name": "Лавандовый вечер",
+  "brand": "Сорок трав",
+  "group": "floral",
+  "who": "her",
+  "power": 1,
+  "top": [
+   "lemon"
+  ],
+  "heart": [
+   "lavender"
+  ],
+  "base": [
+   "vanilla"
+  ],
+  "feel": "Сухая лаванда на подушке",
+  "text": "Спокойный аромат, чтобы выдохнуть после длинного дня. Травяной вначале, мягкий в конце.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 2600
+   },
+   {
+    "ml": 50,
+    "price": 3800
+   }
+  ],
+  "photo": "data/photos/lavandovyy-vecher.webp",
+  "white": false,
+  "hue": 296,
+  "k": 1
+ },
+ {
+  "id": "granat",
+  "name": "Гранатовый сад",
+  "brand": "Дом Ветровых",
+  "group": "floral",
+  "who": "her",
+  "power": 3,
+  "top": [
+   "pomegranate"
+  ],
+  "heart": [
+   "rose"
+  ],
+  "base": [
+   "amber"
+  ],
+  "feel": "Спелый гранат и тёмная роза",
+  "text": "Нарядный и заметный. Хорош для вечера, театра и праздника.",
+  "volumes": [
+   {
+    "ml": 50,
+    "price": 6200
+   },
+   {
+    "ml": 100,
+    "price": 9400
+   }
+  ],
+  "photo": "data/photos/granat.webp",
+  "white": false,
+  "hue": 26,
+  "k": 1
+ },
+ {
+  "id": "staryy-kedr",
+  "name": "Старый кедр",
+  "brand": "Мастерская 12",
+  "group": "woody",
+  "who": "him",
+  "power": 2,
+  "top": [
+   "lemon"
+  ],
+  "heart": [
+   "cedar"
+  ],
+  "base": [
+   "moss",
+   "amber"
+  ],
+  "feel": "Свежая стружка в столярной",
+  "text": "Сухой и уверенный. Пахнет деревом, смолой и немного лесом.",
+  "volumes": [
+   {
+    "ml": 50,
+    "price": 4600
+   },
+   {
+    "ml": 100,
+    "price": 7100
+   }
+  ],
+  "photo": "data/photos/staryy-kedr.webp",
+  "white": false,
+  "hue": 63,
+  "k": 1
+ },
+ {
+  "id": "grushevyy-sad",
+  "name": "Грушевый сад",
+  "brand": "Сорок трав",
+  "group": "fresh",
+  "who": "her",
+  "power": 1,
+  "top": [
+   "pear"
+  ],
+  "heart": [
+   "jasmine"
+  ],
+  "base": [
+   "moss"
+  ],
+  "feel": "Надкушенная груша и мокрая трава",
+  "text": "Лёгкий и солнечный. Сочная груша, белые цветы и зелень после полива.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 2500
+   },
+   {
+    "ml": 50,
+    "price": 3700
+   },
+   {
+    "ml": 100,
+    "price": 5900
+   }
+  ],
+  "photo": "data/photos/grushevyy-sad.webp",
+  "white": false,
+  "hue": 119,
+  "k": 1
+ },
+ {
+  "id": "vanil-i-kofe",
+  "name": "Ваниль и кофе",
+  "brand": "Мастерская 12",
+  "group": "warm",
+  "who": "any",
+  "power": 3,
+  "top": [
+   "coffee"
+  ],
+  "heart": [
+   "vanilla"
+  ],
+  "base": [
+   "amber"
+  ],
+  "feel": "Утро в маленькой кофейне",
+  "text": "Уютный и съедобный. Горький кофе уравновешивает сладкую ваниль.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 2900
+   },
+   {
+    "ml": 50,
+    "price": 4200
+   },
+   {
+    "ml": 100,
+    "price": 6600
+   }
+  ],
+  "photo": "data/photos/vanil-i-kofe.webp",
+  "white": false,
+  "hue": 52,
+  "k": 1
+ },
+ {
+  "id": "moh-posle-dozhdya",
+  "name": "Мох после дождя",
+  "brand": "Мастерская 12",
+  "group": "woody",
+  "who": "any",
+  "power": 2,
+  "top": [
+   "salt"
+  ],
+  "heart": [
+   "moss"
+  ],
+  "base": [
+   "cedar"
+  ],
+  "feel": "Мокрый лес и холодный воздух",
+  "text": "Зелёный, влажный, глубокий. Для тех, кто скучает по прогулкам в лесу.",
+  "volumes": [
+   {
+    "ml": 50,
+    "price": 4400
+   },
+   {
+    "ml": 100,
+    "price": 6900
+   }
+  ],
+  "photo": "data/photos/moh-posle-dozhdya.webp",
+  "white": false,
+  "hue": 134,
+  "k": 1
+ },
+ {
+  "id": "zhasmin-i-chay",
+  "name": "Жасмин и чай",
+  "brand": "Дом Ветровых",
+  "group": "floral",
+  "who": "any",
+  "power": 1,
+  "top": [
+   "lemon"
+  ],
+  "heart": [
+   "jasmine"
+  ],
+  "base": [
+   "moss"
+  ],
+  "feel": "Чашка зелёного чая у окна",
+  "text": "Светлый и ненавязчивый, подходит для работы. Соседи по кабинету скажут спасибо.",
+  "volumes": [
+   {
+    "ml": 30,
+    "price": 3100
+   },
+   {
+    "ml": 50,
+    "price": 4700
+   }
+  ],
+  "photo": "data/photos/zhasmin-i-chay.webp",
+  "white": true,
+  "hue": 96,
+  "k": 0.12
+ },
+ {
+  "id": "imbirnyy-dym",
+  "name": "Имбирный дым",
+  "brand": "Мастерская 12",
+  "group": "woody",
+  "who": "him",
+  "power": 3,
+  "top": [
+   "ginger"
+  ],
+  "heart": [
+   "coffee"
+  ],
+  "base": [
+   "cedar"
+  ],
+  "feel": "Костёр и острый корень имбиря",
+  "text": "Тёмный, пряный, с характером. Хватает одного нажатия.",
+  "volumes": [
+   {
+    "ml": 50,
+    "price": 5100
+   },
+   {
+    "ml": 100,
+    "price": 7800
+   }
+  ],
+  "photo": "data/photos/imbirnyy-dym.webp",
+  "white": false,
+  "hue": 79,
+  "k": 0.12
+ }
+]
