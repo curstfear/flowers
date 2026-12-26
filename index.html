@@ -42,11 +42,12 @@ h1,p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:
   <div class="stage"><div class="dev"><iframe id="f" title="Дизайн магазина"></iframe></div></div>
 </div>
 <script>
+const V = 3; // номер версии: увеличить здесь и в <вариант>/index.html, чтобы телефоны не показывали старые файлы
 const f = document.getElementById('f'), app = document.querySelector('.app'), ids = ['vitrina', 'sad', 'vecher', 'cvet'];
 let cur;
 function show(d) {
   let h = ''; try { h = f.contentWindow.location.hash; } catch { }
-  const u = d + '/' + (h.startsWith('#/p/') ? h : '#/'); cur ? f.contentWindow.location.replace(new URL(u, location.href)) : f.src = u; cur = d;
+  const u = d + '/?v=' + V + (h.startsWith('#/p/') ? h : '#/'); cur ? f.contentWindow.location.replace(new URL(u, location.href)) : f.src = u; cur = d;
   document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d)); history.replaceState(null, '', '#' + d);
 }
 function size(s) { app.classList.toggle('pc', s === 'pc'); document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s)); }
