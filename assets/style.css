@@ -132,6 +132,6 @@ html.big .bag li{grid-template-columns:4.6rem minmax(0,1fr)}html.big .bag li>b{g
  .hero picture{position:absolute;inset:0 -3.4rem 0 auto;width:24.5rem}.hero .camp img{object-position:50% 40%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 34%);mask:linear-gradient(90deg,transparent 2%,#000 34%)}
  .hero picture::after{content:"";position:absolute;inset:0 0 auto;height:3.5rem;background:linear-gradient(var(--bar,transparent),transparent)}
  .hero .ct{right:auto;width:12rem}.hero .ct>b{font-size:3.1rem;line-height:.92}.hero .ct>span{font-size:1rem;margin:.6rem 0 1rem}.hero .ct .btn{padding-inline:1.2rem}
- html.big .hero .camp{height:22.5rem}html.big .hero picture{inset:-2.6rem 0 auto;width:auto;height:15.500rem}html.big .hero .camp img{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}html.big .hero .ct{width:auto;right:var(--g)}html.big .hero .ct>b{font-size:2.7rem}
+ html.big .hero .camp{height:23.4rem}html.big .hero picture{inset:-1.5rem 0 auto;width:auto;height:15.500rem}html.big .hero .camp img{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}html.big .hero .ct{width:auto;right:var(--g)}html.big .hero .ct>b{font-size:2.7rem}
  html:not(.big) .pick select{transform:scale(.86);transform-origin:0 50%}html:not(.big) .pick+.pick select{transform-origin:100% 50%}html.big .v-home .top{top:-3rem}
 }
