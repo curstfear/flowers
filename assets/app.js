@@ -1,6 +1,6 @@
-/* Макет: два экрана (главная и страница духов). Внешний вид задаёт объект Theme в папке варианта. */
+/* Каркас: данные, шапка, меню, переходы между экранами. Сами экраны лежат в pages.js. */
 (() => {
-  const ROOT = '../', T = window.Theme, app = document.getElementById('app');
+  const ROOT = '', V = document.currentScript.src.split('?')[1] || '', T = window.Theme, app = document.getElementById('app');
   const groups = {
     fresh: { t: 'Свежие', one: 'Свежий', d: 'Цитрусы, зелень и вода', h: 215 }, floral: { t: 'Цветочные', one: 'Цветочный', d: 'Роза, жасмин и лаванда', h: 355 },
     warm: { t: 'Тёплые', one: 'Тёплый', d: 'Ваниль, кофе и янтарь', h: 65 }, woody: { t: 'Древесные', one: 'Древесный', d: 'Кедр, мох и имбирь', h: 145 },
@@ -22,7 +22,7 @@
   let all = [], big = false, last = null, forward = false, homeHash = '#/'; const pos = {};
   const get = id => all.find(p => p.id === id), tint = p => `--h:${p.hue};--k:${p.k};--hd:${p.hue > 72 && p.hue < 116 ? 62 : p.hue}`, href = p => '#/p/' + p.id;
   const allNotes = p => [...p.top, ...p.heart, ...p.base];
-  const photo = (p, cls = '', eager) => `<span class="ph ${p.white ? 'ph-white' : 'ph-full'} ${cls}" data-ph="${p.id}" style="${tint(p)}"><img src="${ROOT + p.photo}" alt="${p.name}" ${eager ? '' : 'loading="lazy"'} decoding="async"></span>`;
+  const photo = (p, cls = '', eager) => `<span class="ph ${p.white ? 'ph-white' : 'ph-full'} ${cls}" data-ph="${p.id}" style="${tint(p)}"><img src="${ROOT + p.photo}?${V}" alt="${p.name}" ${eager ? '' : 'loading="lazy"'} decoding="async"></span>`;
   const heart = p => `<button class="heart" type="button" aria-pressed="false" aria-label="${p.name}: в избранное">${icon.heart}</button>`;
   const price = p => 'от ' + rub(p.volumes[0].price);
   const noteImg = n => `<img src="${ROOT}data/notes/${n}.webp" alt="" loading="lazy" width="200" height="200">`;
@@ -30,18 +30,19 @@
   const facts = p => `<dl class="facts"><div><dt>Кому</dt><dd>${who[p.who]}</dd></div><div><dt>Характер</dt><dd>${groups[p.group].one}</dd></div><div><dt>Насколько слышно</dt><dd>${power[p.power]}</dd></div></dl>`;
   const volumes = p => `<fieldset class="vols"><legend>Объём флакона</legend>${p.volumes.map((v, i) => `<label class="vol"><input type="radio" name="vol" ${i === 1 ? 'checked' : ''}><span class="vol-in"><b>${v.ml} мл</b><span>${rub(v.price)}</span></span></label>`).join('')}</fieldset>`;
   const similar = p => { const n = allNotes(p), l = all.filter(x => x !== p).map(x => [x, (x.group === p.group ? 2 : 0) + allNotes(x).filter(k => n.includes(k)).length]).sort((a, b) => b[1] - a[1]).slice(0, 4); return `<section class="similar"><h2>Похожие ароматы</h2><div class="grid">${l.map(x => T.card(x[0])).join('')}</div></section>`; };
-  const tabs = [...T.tab, ['Подобрать', 'help'], ['Избранное', 'heart'], ['Корзина', 'bag']];
+  const tabs = [['home', 'Главная', 'home'], ['help', 'Подобрать', 'help'], ['fav', 'Избранное', 'heart'], ['cart', 'Корзина', 'bag']];
+  const page = () => (location.hash.match(/^#\/(feed|help|fav|cart|search)$/) || [])[1] || 'home';
 
   const parse = () => { const m = location.hash.match(/^#\/p\/(.+)/); return m && get(m[1]); };
   const scroller = () => document.querySelector('[data-scroll]') || document.scrollingElement;
   function draw() {
-    const p = parse(); if (!p) homeHash = location.hash || '#/'; document.body.className = 't-' + T.id + (p ? ' v-p' : ' v-home'); document.body.style.cssText = p ? tint(p) : ''; document.title = p ? p.name : 'Флёр';
+    const p = parse(); if (!p) homeHash = location.hash || '#/'; const pg = page(); document.body.className = p ? 'v-p' : pg === 'feed' ? 'v-home v-feed' : 'v-' + pg; document.body.style.cssText = p ? tint(p) : ''; document.title = p ? p.name + '. Флёр' : 'Флёр. Магазин духов';
     document.documentElement.classList.toggle('big', big);
     app.innerHTML = `<header class="top">${p ? `<a class="ib back" href="${homeHash}" data-back aria-label="Назад">${icon.back}</a>` : ''}<a class="logo" href="#/">Флёр</a>
-      <nav class="tabs" aria-label="Разделы">${tabs.map(([t, i], n) => `<a href="#/" ${n ? 'data-mock' : p ? '' : 'aria-current="page"'}>${icon[i]}<span>${t}</span></a>`).join('')}</nav>
-      <div class="tools"><button class="ib aa" type="button" aria-pressed="${big}" aria-label="Крупный текст"><span aria-hidden="true">А<b>А</b></span></button><a class="ib" href="#/" data-mock aria-label="Поиск">${icon.search}</a></div></header>
-      <main id="main">${p ? T.product(p) + `<div class="buy">${T.sum ? T.sum(p) : ''}<button class="btn" type="button">${icon.bag}Положить в корзину</button></div>` : T.home()}</main>`;
-    T.after?.(p);
+      <nav class="tabs" aria-label="Разделы">${tabs.map(([k, t, i]) => `<a href="#/${k === 'home' ? '' : k}" ${!p && (pg === k || (k === 'home' && pg === 'feed')) ? 'aria-current="page"' : ''}>${icon[i]}<span>${t}</span></a>`).join('')}</nav>
+      <div class="tools"><button class="ib aa" type="button" aria-pressed="${big}" aria-label="Крупный текст"><span aria-hidden="true">А<b>А</b></span></button><a class="ib" href="#/search" aria-label="Поиск">${icon.search}</a></div></header>
+      <main id="main">${p ? T.product(p) + `<div class="buy">${T.sum ? T.sum(p) : ''}<a class="btn" href="#/cart">Положить в корзину</a></div>` : T[pg]()}${pg === 'feed' && !p ? '' : T.footer()}</main>`;
+    T.after(p, pg);
   }
   function mark(id, hero) {
     const l = [...document.querySelectorAll('[data-ph]')]; l.forEach(e => e.style.viewTransitionName = ''); if (!id) return;
@@ -49,18 +50,17 @@
   }
   function go() {
     const h = location.hash, from = last && last.p, to = parse(), first = !last, back = !forward; if (last) pos[last.h] = scroller().scrollTop; last = { h, p: to }; forward = false;
-    const id = (to || from)?.id, swap = () => { draw(); scroller().scrollTop = back ? pos[h] || 0 : 0; mark(id, !!to); };
+    const id = (to || from)?.id, swap = () => { draw(); scroller().scrollTop = back ? pos[h] || 0 : 0; T.arrive?.(); mark(id, !!to); };
     if (!first && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { mark(id, !!from); document.startViewTransition(swap).finished.catch(() => { }).finally(() => mark()); } else swap();
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a,button'); if (!a) return;
     if (a.dataset.mock !== undefined) return e.preventDefault();
-    if (a.dataset.to) { e.preventDefault(); return T.jump(a.dataset.to, a); }
-    if (a.matches('.heart,.pick')) a.setAttribute('aria-pressed', a.getAttribute('aria-pressed') !== 'true');
+    if (a.matches('.heart')) a.setAttribute('aria-pressed', a.getAttribute('aria-pressed') !== 'true');
     if (a.matches('.aa')) { big = !big; const y = scroller().scrollTop; draw(); scroller().scrollTop = y; }
     if (a.matches('a[href^="#"]')) forward = a.dataset.back === undefined;
   });
   addEventListener('hashchange', go);
   window.Kit = { photo, heart, price, rub, noteImg, notes, pyramid, facts, volumes, similar, groups, icon, href, tint, allNotes, who, power, get all() { return all; }, get };
-  fetch(ROOT + 'data/products.json').then(r => r.json()).then(l => { all = l; go(); });
+  fetch(ROOT + 'data/products.json?' + V).then(r => r.json()).then(l => { all = l; go(); });
 })();
