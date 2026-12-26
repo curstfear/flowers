@@ -75,7 +75,7 @@ window.Pages = {
     if (!s) return `<h2>По запаху</h2><div class="smells">${Object.entries(K.notes).map(([k, t]) => `<button type="button" data-n="${t}">${K.img('notes', k)}${t}</button>`).join('')}</div>`;
     return l.length ? `<div class="grid">${l.map(p => this.card(p)).join('')}</div>` : `<div class="none"><h2>Ничего не нашлось</h2><p>Проверьте, нет ли опечатки, или выберите запах.</p><button class="btn" type="button" data-n="">Показать запахи</button></div>`;
   },
-  footer: () => `<footer class="foot"><b>Флёр</b><nav aria-label="Покупателям">${[['Покупателям', ['Доставка и оплата', 'Возврат', 'Подарочные карты']], ['Магазин', ['О нас', 'Бренды', 'Контакты']]].map(([h, l]) => `<div><h3>${h}</h3>${l.map(t => `<a href="#/" data-mock>${t}</a>`).join('')}</div>`).join('')}</nav></footer>`,
+  footer: () => `<footer class="foot"><b>Дом Парфюм</b><nav aria-label="Покупателям">${[['Покупателям', ['Доставка и оплата', 'Возврат', 'Подарочные карты']], ['Магазин', ['О нас', 'Бренды', 'Контакты']]].map(([h, l]) => `<div><h3>${h}</h3>${l.map(t => `<a href="#/" data-mock>${t}</a>`).join('')}</div>`).join('')}</nav></footer>`,
 
   after({ name, p }) {
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], K = Kit;

@@ -17,7 +17,7 @@ main{min-height:75dvh}
 /* шапка и меню */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;height:3.75rem;padding:0 .4rem 0 var(--g);background:#fff;transition:background-color .25s,color .25s}
 .scrolled .top{box-shadow:0 1px 0 var(--line)}
-.logo{font:400 2rem/1 var(--fh);margin-right:auto}.back{margin-left:-.8rem}.tools{display:flex}
+.logo{font:400 1.9rem/1 var(--fh);margin-right:auto;white-space:nowrap}.back{margin-left:-.8rem}.tools{display:flex}
 .aa{font-size:.9rem;font-weight:500}.aa b{font-size:1.45em;font-weight:500}.aa[aria-pressed=true]{background:var(--ink)!important;color:#fff}
 .v-home .top{position:fixed;inset:0 0 auto}.v-home:not(.scrolled) .top{background:none;color:#fff}
 .tabs{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:.3rem .2rem max(.35rem,env(safe-area-inset-bottom));background:#fff;color:var(--mute);border-top:1px solid var(--line)}
@@ -102,3 +102,6 @@ html.big .bag li{grid-template-columns:4.6rem minmax(0,1fr)}html.big .bag li>b{g
  .foot{display:flex;justify-content:space-between;margin-top:5rem}.foot nav{gap:5rem;margin:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* крупный текст: шапка с названием помещается целиком */
+@media(max-width:899px){html.big .top .logo{font-size:1.5rem}html.big .top .ib{width:2.4rem;height:2.4rem}html.big .top .back{margin-left:-.6rem}html.big .top .aa{font-size:.8rem}}
+@media(min-width:900px) and (max-width:1299px){html.big .top{gap:.5rem;padding-inline:1.5rem 1rem}html.big .top .logo{font-size:1.9rem}html.big .top .tabs{gap:0}html.big .top .tabs .i{display:none}html.big .top .tabs a{font-size:.9rem;padding-inline:.55rem}}
