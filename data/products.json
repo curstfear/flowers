@@ -33,7 +33,7 @@
   ],
   "photo": "data/photos/limonnaya-roshcha.webp",
   "white": true,
-  "hue": 97,
+  "hue": 101,
   "k": 1
  },
  {
@@ -70,7 +70,7 @@
   ],
   "photo": "data/photos/roza-v-shyolke.webp",
   "white": true,
-  "hue": 4,
+  "hue": 3,
   "k": 1
  },
  {
@@ -103,7 +103,7 @@
   ],
   "photo": "data/photos/yantar.webp",
   "white": false,
-  "hue": 58,
+  "hue": 52,
   "k": 1
  },
  {
@@ -141,7 +141,7 @@
   ],
   "photo": "data/photos/tikhaya-voda.webp",
   "white": false,
-  "hue": 226,
+  "hue": 218,
   "k": 1
  },
  {
@@ -174,7 +174,7 @@
   ],
   "photo": "data/photos/lavandovyy-vecher.webp",
   "white": false,
-  "hue": 296,
+  "hue": 298,
   "k": 1
  },
  {
@@ -207,7 +207,7 @@
   ],
   "photo": "data/photos/granat.webp",
   "white": false,
-  "hue": 26,
+  "hue": 22,
   "k": 1
  },
  {
@@ -241,7 +241,7 @@
   ],
   "photo": "data/photos/staryy-kedr.webp",
   "white": false,
-  "hue": 63,
+  "hue": 72,
   "k": 1
  },
  {
@@ -278,7 +278,7 @@
   ],
   "photo": "data/photos/grushevyy-sad.webp",
   "white": false,
-  "hue": 119,
+  "hue": 117,
   "k": 1
  },
  {
@@ -315,7 +315,7 @@
   ],
   "photo": "data/photos/vanil-i-kofe.webp",
   "white": false,
-  "hue": 52,
+  "hue": 48,
   "k": 1
  },
  {
@@ -348,7 +348,7 @@
   ],
   "photo": "data/photos/moh-posle-dozhdya.webp",
   "white": false,
-  "hue": 134,
+  "hue": 148,
   "k": 1
  },
  {
@@ -381,8 +381,8 @@
   ],
   "photo": "data/photos/zhasmin-i-chay.webp",
   "white": true,
-  "hue": 96,
-  "k": 0.12
+  "hue": 101,
+  "k": 1
  },
  {
   "id": "imbirnyy-dym",
@@ -414,7 +414,7 @@
   ],
   "photo": "data/photos/imbirnyy-dym.webp",
   "white": false,
-  "hue": 78,
-  "k": 0.12
+  "hue": 84,
+  "k": 0.3
  }
 ]

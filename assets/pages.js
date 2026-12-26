@@ -25,6 +25,7 @@ window.Pages = {
     <section class="smell"><header class="sh"><h2>Выбрать по запаху</h2></header><div class="rail">${Object.entries(K.notes).map(([k, t]) => `<a href="${K.link('catalog', { n: k })}">${K.img('notes', k)}${t}</a>`).join('')}</div></section>
     ${this.look(C[1])}
     ${this.shelf('До 3 000 ₽', K.all.filter(p => p.volumes[0].price <= 3000), K.link('catalog', { s: 'cheap' }))}
+    ${this.look(C[2])}
     <section class="quiz"><div><h2>Не знаете, что выбрать?</h2><p>Скажите, какие запахи вам приятны, и мы покажем подходящие духи.</p><a class="btn" href="#/help">Подобрать аромат</a></div></section>
     <section class="brands"><h2>Бренды</h2>${brands.map(b => `<a href="${K.link('catalog', { b })}"><b>${b}</b><span>${K.count(K.all.filter(p => p.brand === b).length)}</span></a>`).join('')}</section>`;
   },
@@ -43,7 +44,7 @@ window.Pages = {
   },
 
   product({ p }) {
-    const K = Kit, c = this.campaigns.find(c => c.items.includes(p.id)), shots = [K.pack(p, 1), K.img('photos', p.id, p.name, 1), ...(c ? [K.img('campaign', c.id, c.t)] : [])];
+    const K = Kit, c = this.campaigns.find(c => c.items.includes(p.id)), shots = [K.pack(p, 1), K.img('photos', p.id, p.name, 1), ...(c ? [K.img('campaign', c.id + '-m', c.t)] : [])];
     return `<article class="prod"><div class="gal"><div class="reel">${shots.map(s => `<div class="shot">${s}</div>`).join('')}</div><div class="ctl"><span aria-hidden="true">${shots.map((_, i) => `<i ${i ? '' : 'class="on"'}></i>`).join('')}</span></div></div>
     <div class="info"><a class="brand" href="${K.link('catalog', { b: p.brand })}">${p.brand}</a><h1>${p.name}</h1><p class="feel">${p.feel}</p><p class="tags"><span>${K.groups[p.group].one}</span><span>${K.who[p.who]}</span><span>${K.power[p.power].split(',')[0]}</span></p>
       <fieldset class="vols"><legend>Объём</legend>${p.volumes.map((v, i) => `<label><input type="radio" name="vol" ${i === 1 ? 'checked' : ''}><span><b>${v.ml} мл</b>${K.rub(v.price)}</span></label>`).join('')}</fieldset>
@@ -84,6 +85,7 @@ window.Pages = {
       const s = [...reel.children], d = $$('.ctl i'); let at = 0; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { at = s.indexOf(e.target); d.forEach((x, i) => x.classList.toggle('on', i === at)); } }), { root: reel, threshold: .6 }); s.forEach(e => io.observe(e));
       $('.ctl').onclick = e => { const b = e.target.closest('button'); if (b) reel.scrollTo({ left: ((at + +b.dataset.step + s.length) % s.length) * reel.clientWidth, behavior: 'smooth' }); };
     }
+    if (p) Tone.follow(reel); else Tone.clear();
     if (p) { const upd = () => { const i = $$('[name=vol]').findIndex(r => r.checked); this.last = p.id; this.vol = i; $('.sum').textContent = K.rub(p.volumes[i].price); }; $('.vols').onchange = upd; upd(); }
     if (name === 'catalog') { $('.sels').onchange = e => { const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')); q[e.target.dataset.k] = e.target.value; location.hash = K.link('catalog', q); }; const c = $('.chips [aria-current]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - 20; }
     if (name === 'cart') {
