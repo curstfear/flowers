@@ -13,14 +13,14 @@ window.Pages = {
     return `<article class="card"><a href="${K.href(p)}">${K.pack(p)}${this.news.includes(p.id) ? '<i class="new">Новинка</i>' : ''}<span class="cx"><small>${p.brand}</small><b>${p.name}</b><em>${p.feel}</em><strong>от ${K.rub(p.volumes[0].price)}</strong><span class="rate">${K.star}<b>${K.dec(p.rate)}</b><span aria-hidden="true">${p.votes}</span><span class="sr">, ${K.plural(p.votes, 'оценка', 'оценки', 'оценок')}</span></span></span></a>${K.heart(p)}</article>`;
   },
   shelf(t, list, to) { return `<section class="shelf"><header class="sh"><h2>${t}</h2>${to ? `<a href="${to}">Смотреть все</a>` : ''}</header><div class="rail">${list.map(p => this.card(p)).join('')}</div></section>`; },
-  banner(c, eager) { const K = Kit; return `<a class="camp" href="${K.link('catalog', c.q)}" style="${Tone.vars(`data/campaign/${c.id}${innerWidth < 900 ? '-m' : ''}.webp?${K.V}`)}"><picture><source media="(max-width:899px)" srcset="data/campaign/${c.id}-m.webp?${K.V}">${K.img('campaign', c.id, '', eager)}</picture><span class="ct"><b>${c.t}</b><span>${c.d}</span><i class="btn">Смотреть ароматы</i></span></a>`; },
+  banner(c, eager, hero) { const K = Kit; return `<a class="camp" href="${K.link('catalog', c.q)}" style="${Tone.vars(`data/campaign/${c.id}${innerWidth < 900 && !hero ? '-m' : ''}.webp?${K.V}`)}"><picture>${hero ? '' : `<source media="(max-width:899px)" srcset="data/campaign/${c.id}-m.webp?${K.V}">`}${K.img('campaign', c.id, '', eager)}</picture><span class="ct"><b>${c.t}</b><span>${c.d}</span><i class="btn">Смотреть ароматы</i></span></a>`; },
   look(c) { const K = Kit; return `<section class="look">${this.banner(c)}<div class="pair">${c.items.map(i => this.card(K.get(i))).join('')}</div></section>`; },
 
   home() {
     const K = Kit, C = this.campaigns, brands = [...new Set(K.all.map(p => p.brand))];
     return `<h1 class="sr">Магазин духов</h1>
-    <section class="hero" aria-label="Подборки"><div class="reel">${C.map((c, i) => this.banner(c, i < 1)).join('')}</div><div class="ctl"><span aria-hidden="true">${C.map((_, i) => `<i ${i ? '' : 'class="on"'}></i>`).join('')}</span><button class="ib" type="button" data-step="-1" aria-label="Предыдущая подборка">${K.icon.back}</button><button class="ib next" type="button" data-step="1" aria-label="Следующая подборка">${K.icon.back}</button></div></section>
-    <nav class="cats" aria-label="Виды ароматов">${Object.entries(K.groups).map(([k, g]) => `<a href="${K.link('catalog', { g: k })}">${K.pack(K.get(g.face), 1).replace(/data-ph="[^"]*"/, '')}<b>${g.t}</b></a>`).join('')}</nav>
+    <section class="hero" aria-label="Подборки"><div class="reel">${C.map((c, i) => this.banner(c, i < 1, 1)).join('')}</div><div class="ctl"><span aria-hidden="true">${C.map((_, i) => `<i ${i ? '' : 'class="on"'}></i>`).join('')}</span><button class="ib" type="button" data-step="-1" aria-label="Предыдущая подборка">${K.icon.back}</button><button class="ib next" type="button" data-step="1" aria-label="Следующая подборка">${K.icon.back}</button></div></section>
+    <nav class="cats" aria-label="Виды ароматов">${Object.entries(K.groups).map(([k, g]) => `<a href="${K.link('catalog', { g: k })}">${K.pack(K.get(g.face), 1).replace(/data-ph="[^"]*"/, '')}<b>${g.t}</b></a>`).join('')}${[['her', 'granat'], ['him', 'staryy-kedr']].map(([w, id]) => `<a href="${K.link('catalog', { w })}">${K.pack(K.get(id), 1).replace(/data-ph="[^"]*"/, '')}<b>${K.who[w]}</b></a>`).join('')}</nav>
     ${this.shelf('Новинки', this.news.map(K.get), '#/catalog')}
     <section class="smell"><header class="sh"><h2>Выбрать по запаху</h2></header><div class="rail">${Object.entries(K.notes).map(([k, t]) => `<a href="${K.link('catalog', { n: k })}">${K.img('notes', k)}${t}</a>`).join('')}</div></section>
     ${this.look(C[1])}
@@ -100,7 +100,7 @@ window.Pages = {
       const s = [...reel.children], d = $$('.ctl i'); let at = 0; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { at = s.indexOf(e.target); d.forEach((x, i) => x.classList.toggle('on', i === at)); } }), { root: reel, threshold: .6 }); s.forEach(e => io.observe(e));
       $('.ctl').onclick = e => { const b = e.target.closest('button'); if (b) reel.scrollTo({ left: ((at + +b.dataset.step + s.length) % s.length) * reel.clientWidth, behavior: 'smooth' }); };
     }
-    if (p) Tone.follow(reel); else Tone.clear();
+    if (p || (reel && innerWidth < 900)) Tone.follow(reel); else Tone.clear();
     if (p) {
       const d = $('.sheet'); $('.torev').onclick = () => $('#revs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       $('.write').onclick = () => { d.querySelector('form').hidden = false; d.querySelector('.done').hidden = true; d.showModal(); };

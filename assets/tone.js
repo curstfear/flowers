@@ -49,8 +49,8 @@ window.Tone = (() => {
   }
   function clear() { ['--bar', '--bar-ink'].forEach(v => document.body.style.removeProperty(v)); if (meta) meta.content = '#ffffff'; }
   function follow(reel) {
-    const shots = [...reel.children], first = shots[0].querySelector('.pack'), stage = () => { const im = first.querySelector('img'); return first.matches('.full') ? edge(im) : flat(getComputedStyle(shots[0]).getPropertyValue('--stage').trim() || '#fff'); }, tones = shots.map(stage);
-    refresh = () => { tones[0] = stage(); if (first.matches('.full')) shots[0].style.setProperty('--edge', css(tones[0])); upd(); };
+    const shots = [...reel.children], first = shots[0].querySelector('.pack'), stage = () => { if (!first) return flat(getComputedStyle(shots[0]).backgroundColor); const im = first.querySelector('img'); return first.matches('.full') ? edge(im) : flat(getComputedStyle(shots[0]).getPropertyValue('--stage').trim() || '#fff'); }, tones = shots.map(stage);
+    refresh = () => { if (first) tones[0] = stage(); if (first?.matches('.full')) shots[0].style.setProperty('--edge', css(tones[0])); upd(); };
     const upd = () => {
       if (!reel.isConnected) return; const x = Math.max(0, Math.min(shots.length - 1, reel.scrollLeft / (reel.clientWidth || 1))), i = Math.floor(x), t = x - i, a = tones[i], b = tones[Math.min(i + 1, shots.length - 1)];
       paint(a.map((v, n) => v + (b[n] - v) * t));

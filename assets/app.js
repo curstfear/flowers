@@ -40,7 +40,7 @@
     document.body.className = 'v-' + name; document.body.style.cssText = p ? tint(p) : ''; document.title = p ? `${p.name}. Дом Парфюм` : 'Дом Парфюм. Магазин духов'; document.documentElement.classList.toggle('big', big);
     app.innerHTML = `<header class="top">${p ? `<a class="ib back" href="${last?.from || '#/catalog'}" data-back aria-label="Назад">${icon.back}</a>` : name === 'fav' ? `<a class="ib back" href="#/profile" data-back aria-label="Назад в профиль">${icon.back}</a>` : ''}<a class="logo" href="#/">Дом Парфюм</a>
       <nav class="tabs" aria-label="Разделы">${tabs.map(([k, t, i]) => `<a href="#/${k === 'home' ? '' : k}" ${name === k ? 'aria-current="page"' : name === 'fav' && k === 'profile' ? 'aria-current="true"' : ''}>${icon[i]}<span>${t}</span>${k === 'cart' ? '<sup><span class="sr">товаров: </span>2</sup>' : ''}</a>`).join('')}</nav>
-      <div class="tools"><button class="ib aa" type="button" aria-pressed="${big}" aria-label="Крупный текст"><span aria-hidden="true">А<b>А</b></span></button><a class="ib" href="#/search" aria-label="Поиск">${icon.search}</a></div></header>
+      <div class="tools"><button class="ib aa" type="button" aria-pressed="${big}" aria-label="Крупный текст"><span aria-hidden="true">А<b>А</b></span></button><a class="ib" href="#/search" aria-label="Поиск">${icon.search}</a></div>${name === 'home' ? `<a class="seek" href="#/search">${icon.search}<span>Название, бренд или запах</span></a>` : ''}</header>
       <main id="main">${T[name](r)}</main>${T.footer()}`;
     T.after(r); top();
   }
