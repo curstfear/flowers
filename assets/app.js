@@ -2,8 +2,8 @@
 (() => {
   const V = document.currentScript.src.split('?')[1] || '', T = window.Pages, app = document.getElementById('app'), $ = s => document.querySelector(s);
   const groups = {
-    fresh: { t: 'Свежие', one: 'Свежий', d: 'Цитрусы, зелень и вода', h: 215, face: 'tikhaya-voda' }, floral: { t: 'Цветочные', one: 'Цветочный', d: 'Роза, жасмин и лаванда', h: 355, face: 'roza-v-shyolke' },
-    warm: { t: 'Тёплые', one: 'Тёплый', d: 'Ваниль, кофе и янтарь', h: 65, face: 'yantar' }, woody: { t: 'Древесные', one: 'Древесный', d: 'Кедр, мох и имбирь', h: 145, face: 'moh-posle-dozhdya' },
+    fresh: { t: 'Свежие', one: 'Свежий', d: 'Цитрусы, зелень и вода', face: 'tikhaya-voda' }, floral: { t: 'Цветочные', one: 'Цветочный', d: 'Роза, жасмин и лаванда', face: 'roza-v-shyolke' },
+    warm: { t: 'Тёплые', one: 'Тёплый', d: 'Ваниль, кофе и янтарь', face: 'yantar' }, woody: { t: 'Древесные', one: 'Древесный', d: 'Кедр, мох и имбирь', face: 'moh-posle-dozhdya' },
   };
   const who = { her: 'Для неё', him: 'Для него', any: 'Для всех' }, power = { 1: 'Лёгкий, слышно вблизи', 2: 'Средний, на каждый день', 3: 'Насыщенный, заметен сразу' };
   const notes = { lemon: 'Лимон', pear: 'Груша', lychee: 'Личи', pomegranate: 'Гранат', rose: 'Роза', jasmine: 'Жасмин', lavender: 'Лаванда', vanilla: 'Ваниль', coffee: 'Кофе', amber: 'Янтарь', cedar: 'Кедр', moss: 'Мох', ginger: 'Имбирь', salt: 'Морская соль' };
@@ -21,10 +21,10 @@
 
   let all = [], big = false, last = null, forward = false; const pos = {}, fav = new Set(['granat', 'tikhaya-voda', 'vanil-i-kofe', 'lavandovyy-vecher']);
   const get = id => all.find(p => p.id === id), allNotes = p => [...p.top, ...p.heart, ...p.base], href = p => '#/p/' + p.id;
-  const tint = p => `--h:${p.hue};--k:${p.k};--hd:${p.hue > 72 && p.hue < 116 ? 62 : p.hue}`;
+  const packSrc = p => `data/pack/${p.id}.webp?${V}`, tint = p => Tone.vars(packSrc(p));   // цвет берётся из самого снимка, см. tone.js
   const link = (name, q = {}) => { const s = new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString(); return `#/${name}${s ? '?' + s : ''}`; };
   const img = (dir, id, alt = '', eager) => `<img src="data/${dir}/${id}.webp?${V}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async">`;
-  const pack = (p, eager) => `<span class="pack" data-ph="${p.id}" style="${tint(p)}">${img('pack', p.id, p.name, eager)}</span>`;
+  const pack = (p, eager) => `<span class="pack${Tone.full(packSrc(p)) ? ' full' : ''}" data-ph="${p.id}" style="${tint(p)}">${img('pack', p.id, p.name, eager)}</span>`;
   const heart = p => `<button class="heart" type="button" data-id="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${p.name}: в избранное">${icon.heart}</button>`;
   const similar = p => { const n = allNotes(p); return all.filter(x => x !== p).map(x => [x, (x.group === p.group ? 2 : 0) + allNotes(x).filter(k => n.includes(k)).length]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]); };
 

@@ -3,9 +3,9 @@ window.Pages = {
   last: 'roza-v-shyolke', vol: 1,
   news: ['roza-v-shyolke', 'tikhaya-voda', 'moh-posle-dozhdya', 'yantar', 'granat', 'imbirnyy-dym'],
   campaigns: [
-    { id: 'rose', t: 'Время роз', d: 'Сочная роза с личи и тёмная с гранатом', q: { n: 'rose' }, h: 5, items: ['roza-v-shyolke', 'granat'] },
-    { id: 'forest', t: 'После дождя', d: 'Мох, кедр и холодный воздух', q: { g: 'woody' }, h: 145, items: ['moh-posle-dozhdya', 'staryy-kedr'] },
-    { id: 'amber', t: 'Тёплый свет', d: 'Янтарь, ваниль и немного кофе', q: { g: 'warm' }, h: 50, items: ['yantar', 'vanil-i-kofe'] },
+    { id: 'rose', t: 'Время роз', d: 'Сочная роза с личи и тёмная с гранатом', q: { n: 'rose' }, items: ['roza-v-shyolke', 'granat'] },
+    { id: 'forest', t: 'После дождя', d: 'Мох, кедр и холодный воздух', q: { g: 'woody' }, items: ['moh-posle-dozhdya', 'staryy-kedr'] },
+    { id: 'amber', t: 'Тёплый свет', d: 'Янтарь, ваниль и немного кофе', q: { g: 'warm' }, items: ['yantar', 'vanil-i-kofe'] },
   ],
 
   card(p) {
@@ -13,7 +13,7 @@ window.Pages = {
     return `<article class="card"><a href="${K.href(p)}">${K.pack(p)}${this.news.includes(p.id) ? '<i class="new">Новинка</i>' : ''}<span class="cx"><small>${p.brand}</small><b>${p.name}</b><em>${p.feel}</em><strong>от ${K.rub(p.volumes[0].price)}</strong></span></a>${K.heart(p)}</article>`;
   },
   shelf(t, list, to) { return `<section class="shelf"><header class="sh"><h2>${t}</h2>${to ? `<a href="${to}">Смотреть все</a>` : ''}</header><div class="rail">${list.map(p => this.card(p)).join('')}</div></section>`; },
-  banner(c, eager) { const K = Kit; return `<a class="camp" href="${K.link('catalog', c.q)}" style="--h:${c.h};--hd:${c.h};--k:1"><picture><source media="(max-width:899px)" srcset="data/campaign/${c.id}-m.webp?${K.V}">${K.img('campaign', c.id, '', eager)}</picture><span class="ct"><b>${c.t}</b><span>${c.d}</span><i class="btn">Смотреть ароматы</i></span></a>`; },
+  banner(c, eager) { const K = Kit; return `<a class="camp" href="${K.link('catalog', c.q)}" style="${Tone.vars(`data/campaign/${c.id}${innerWidth < 900 ? '-m' : ''}.webp?${K.V}`)}"><picture><source media="(max-width:899px)" srcset="data/campaign/${c.id}-m.webp?${K.V}">${K.img('campaign', c.id, '', eager)}</picture><span class="ct"><b>${c.t}</b><span>${c.d}</span><i class="btn">Смотреть ароматы</i></span></a>`; },
   look(c) { const K = Kit; return `<section class="look">${this.banner(c)}<div class="pair">${c.items.map(i => this.card(K.get(i))).join('')}</div></section>`; },
 
   home() {

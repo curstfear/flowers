@@ -31,10 +31,7 @@
     "price": 5800
    }
   ],
-  "photo": "data/photos/limonnaya-roshcha.webp",
-  "white": true,
-  "hue": 101,
-  "k": 1
+  "photo": "data/photos/limonnaya-roshcha.webp"
  },
  {
   "id": "roza-v-shyolke",
@@ -68,10 +65,7 @@
     "price": 8900
    }
   ],
-  "photo": "data/photos/roza-v-shyolke.webp",
-  "white": true,
-  "hue": 3,
-  "k": 1
+  "photo": "data/photos/roza-v-shyolke.webp"
  },
  {
   "id": "yantar",
@@ -101,10 +95,7 @@
     "price": 8200
    }
   ],
-  "photo": "data/photos/yantar.webp",
-  "white": false,
-  "hue": 52,
-  "k": 1
+  "photo": "data/photos/yantar.webp"
  },
  {
   "id": "tikhaya-voda",
@@ -139,10 +130,7 @@
     "price": 5200
    }
   ],
-  "photo": "data/photos/tikhaya-voda.webp",
-  "white": false,
-  "hue": 218,
-  "k": 1
+  "photo": "data/photos/tikhaya-voda.webp"
  },
  {
   "id": "lavandovyy-vecher",
@@ -172,10 +160,7 @@
     "price": 3800
    }
   ],
-  "photo": "data/photos/lavandovyy-vecher.webp",
-  "white": false,
-  "hue": 298,
-  "k": 1
+  "photo": "data/photos/lavandovyy-vecher.webp"
  },
  {
   "id": "granat",
@@ -205,10 +190,7 @@
     "price": 9400
    }
   ],
-  "photo": "data/photos/granat.webp",
-  "white": false,
-  "hue": 22,
-  "k": 1
+  "photo": "data/photos/granat.webp"
  },
  {
   "id": "staryy-kedr",
@@ -239,10 +221,7 @@
     "price": 7100
    }
   ],
-  "photo": "data/photos/staryy-kedr.webp",
-  "white": false,
-  "hue": 72,
-  "k": 1
+  "photo": "data/photos/staryy-kedr.webp"
  },
  {
   "id": "grushevyy-sad",
@@ -276,10 +255,7 @@
     "price": 5900
    }
   ],
-  "photo": "data/photos/grushevyy-sad.webp",
-  "white": false,
-  "hue": 117,
-  "k": 1
+  "photo": "data/photos/grushevyy-sad.webp"
  },
  {
   "id": "vanil-i-kofe",
@@ -313,10 +289,7 @@
     "price": 6600
    }
   ],
-  "photo": "data/photos/vanil-i-kofe.webp",
-  "white": false,
-  "hue": 48,
-  "k": 1
+  "photo": "data/photos/vanil-i-kofe.webp"
  },
  {
   "id": "moh-posle-dozhdya",
@@ -346,10 +319,7 @@
     "price": 6900
    }
   ],
-  "photo": "data/photos/moh-posle-dozhdya.webp",
-  "white": false,
-  "hue": 148,
-  "k": 1
+  "photo": "data/photos/moh-posle-dozhdya.webp"
  },
  {
   "id": "zhasmin-i-chay",
@@ -379,10 +349,7 @@
     "price": 4700
    }
   ],
-  "photo": "data/photos/zhasmin-i-chay.webp",
-  "white": true,
-  "hue": 101,
-  "k": 1
+  "photo": "data/photos/zhasmin-i-chay.webp"
  },
  {
   "id": "imbirnyy-dym",
@@ -412,9 +379,6 @@
     "price": 7800
    }
   ],
-  "photo": "data/photos/imbirnyy-dym.webp",
-  "white": false,
-  "hue": 84,
-  "k": 0.3
+  "photo": "data/photos/imbirnyy-dym.webp"
  }
 ]
