@@ -19,6 +19,9 @@
     user: I('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4.200 3.500-6.500 7.500-6.500s7 2.300 7.500 6.500"/>'),
   };
 
+  const plural = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c);
+  const star = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.600 2.900 6.100 6.700.8-5 4.600 1.300 6.600-5.900-3.300-5.900 3.300 1.300-6.600-5-4.600 6.700-.8z"/></svg>', dec = n => n.toFixed(1).replace('.', ',');
+  const stars = n => `<span class="stars" role="img" aria-label="${plural(n, 'звезда', 'звезды', 'звёзд')} из 5">${[1, 2, 3, 4, 5].map(i => i <= n ? star : star.replace('"st"', '"st off"')).join('')}</span>`;
   let all = [], big = false, last = null, forward = false; const pos = {}, fav = new Set(['granat', 'tikhaya-voda', 'vanil-i-kofe', 'lavandovyy-vecher']);
   const get = id => all.find(p => p.id === id), allNotes = p => [...p.top, ...p.heart, ...p.base], href = p => '#/p/' + p.id;
   const packSrc = p => `data/pack/${p.id}.webp?${V}`, tint = p => Tone.vars(packSrc(p));   // цвет берётся из самого снимка, см. tone.js
@@ -59,6 +62,6 @@
     if (a.matches('a[href^="#"]')) forward = a.dataset.back === undefined;
   });
   addEventListener('hashchange', go); addEventListener('scroll', top, { passive: true });
-  window.Kit = { V, groups, who, power, notes, rub, count, icon, fav, get, allNotes, href, tint, link, img, pack, heart, similar, get all() { return all; } };
+  window.Kit = { V, plural, star, stars, dec, groups, who, power, notes, rub, count, icon, fav, get, allNotes, href, tint, link, img, pack, heart, similar, get all() { return all; } };
   fetch('data/products.json?' + V).then(r => r.json()).then(l => { all = l; go(); });
 })();

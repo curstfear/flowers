@@ -10,7 +10,7 @@ window.Pages = {
 
   card(p) {
     const K = Kit;
-    return `<article class="card"><a href="${K.href(p)}">${K.pack(p)}${this.news.includes(p.id) ? '<i class="new">Новинка</i>' : ''}<span class="cx"><small>${p.brand}</small><b>${p.name}</b><em>${p.feel}</em><strong>от ${K.rub(p.volumes[0].price)}</strong></span></a>${K.heart(p)}</article>`;
+    return `<article class="card"><a href="${K.href(p)}">${K.pack(p)}${this.news.includes(p.id) ? '<i class="new">Новинка</i>' : ''}<span class="cx"><small>${p.brand}</small><b>${p.name}</b><em>${p.feel}</em><strong>от ${K.rub(p.volumes[0].price)}</strong><span class="rate">${K.star}<b>${K.dec(p.rate)}</b><span aria-hidden="true">${p.votes}</span><span class="sr">, ${K.plural(p.votes, 'оценка', 'оценки', 'оценок')}</span></span></span></a>${K.heart(p)}</article>`;
   },
   shelf(t, list, to) { return `<section class="shelf"><header class="sh"><h2>${t}</h2>${to ? `<a href="${to}">Смотреть все</a>` : ''}</header><div class="rail">${list.map(p => this.card(p)).join('')}</div></section>`; },
   banner(c, eager) { const K = Kit; return `<a class="camp" href="${K.link('catalog', c.q)}" style="${Tone.vars(`data/campaign/${c.id}${innerWidth < 900 ? '-m' : ''}.webp?${K.V}`)}"><picture><source media="(max-width:899px)" srcset="data/campaign/${c.id}-m.webp?${K.V}">${K.img('campaign', c.id, '', eager)}</picture><span class="ct"><b>${c.t}</b><span>${c.d}</span><i class="btn">Смотреть ароматы</i></span></a>`; },
@@ -46,12 +46,27 @@ window.Pages = {
   product({ p }) {
     const K = Kit, c = this.campaigns.find(c => c.items.includes(p.id)), shots = [K.pack(p, 1), K.img('photos', p.id, p.name, 1), ...(c ? [K.img('campaign', c.id + '-m', c.t)] : [])];
     return `<article class="prod"><div class="gal"><div class="reel">${shots.map(s => `<div class="shot">${s}</div>`).join('')}</div><div class="ctl"><span aria-hidden="true">${shots.map((_, i) => `<i ${i ? '' : 'class="on"'}></i>`).join('')}</span></div></div>
-    <div class="info"><a class="brand" href="${K.link('catalog', { b: p.brand })}">${p.brand}</a><h1>${p.name}</h1><p class="feel">${p.feel}</p><p class="tags"><span>${K.groups[p.group].one}</span><span>${K.who[p.who]}</span><span>${K.power[p.power].split(',')[0]}</span></p>
+    <div class="info"><a class="brand" href="${K.link('catalog', { b: p.brand })}">${p.brand}</a><h1>${p.name}</h1><p class="feel">${p.feel}</p><button class="torev" type="button">${K.star}<b>${K.dec(p.rate)}</b><span>${K.plural(p.votes, 'оценка', 'оценки', 'оценок')}</span></button><p class="tags"><span>${K.groups[p.group].one}</span><span>${K.who[p.who]}</span><span>${K.power[p.power].split(',')[0]}</span></p>
       <fieldset class="vols"><legend>Объём</legend>${p.volumes.map((v, i) => `<label><input type="radio" name="vol" ${i === 1 ? 'checked' : ''}><span><b>${v.ml} мл</b>${K.rub(v.price)}</span></label>`).join('')}</fieldset>
       <div class="buy"><a class="btn" href="#/cart">В корзину<span class="sum"></span></a>${K.heart(p)}</div>
       <details open><summary>Описание</summary><p>${p.text}</p></details><details><summary>Характеристики</summary><dl><div><dt>Бренд</dt><dd>${p.brand}</dd></div><div><dt>Кому</dt><dd>${K.who[p.who]}</dd></div><div><dt>Характер</dt><dd>${K.groups[p.group].one}</dd></div><div><dt>Насколько слышно</dt><dd>${K.power[p.power]}</dd></div></dl></details></div></article>
     <section class="open"><h2>Как раскрывается</h2><ol>${[['top', 'Сразу'], ['heart', 'Через полчаса'], ['base', 'К вечеру']].map(([k, t]) => `<li>${K.img('notes', p[k][0])}<span>${t}</span><b>${p[k].map(n => K.notes[n]).join(' и ')}</b></li>`).join('')}</ol></section>
+    ${this.reviews(p)}
     ${this.shelf('Похожие ароматы', K.similar(p), K.link('catalog', { g: p.group }))}`;
+  },
+
+  reviews(p) {
+    const K = Kit, scale = (t, n, w) => `<div><dt>${t}</dt><dd><span class="sc" aria-hidden="true">${[1, 2, 3].map(i => `<i ${i <= n ? 'class="on"' : ''}></i>`).join('')}</span>${w}</dd></div>`;
+    return `<section class="revs" id="revs"><h2>Отзывы</h2>
+      <div class="rsum"><div class="big"><b>${K.dec(p.rate)}</b><span>${K.stars(Math.round(p.rate))}<small>${K.plural(p.votes, 'оценка', 'оценки', 'оценок')}</small></span></div>
+        <dl>${scale('Держится', p.power, ['', 'Несколько часов', 'До вечера', 'Весь день'][p.power])}${scale('Слышно', p.power, ['', 'Только рядом', 'На расстоянии руки', 'По всей комнате'][p.power])}</dl></div>
+      <ul>${p.reviews.map(r => `<li><header><b>${r.name}</b><time>${r.date}</time></header>${K.stars(r.stars)}<p>${r.text}</p><small>Объём ${r.size}</small></li>`).join('')}</ul>
+      <button class="btn btn-2 write" type="button">Написать отзыв</button>
+      <dialog class="sheet" aria-labelledby="wt"><form method="dialog"><header><h2 id="wt">Ваш отзыв</h2><button class="ib" type="button" data-close aria-label="Закрыть">${K.icon.plus}</button></header>
+        <div class="who">${K.pack(p).replace(/data-ph="[^"]*"/, '')}<span><small>${p.brand}</small><b>${p.name}</b></span></div>
+        <fieldset class="give"><legend>Как вам аромат?</legend><div>${[5, 4, 3, 2, 1].map(i => `<input type="radio" name="st" id="st${i}" value="${i}"><label for="st${i}">${K.star}<span class="sr">${K.plural(i, 'звезда', 'звезды', 'звёзд')}</span></label>`).join('')}</div></fieldset>
+        <label class="say">Что понравилось или нет<textarea rows="4" placeholder="Чем пахнет, сколько держится, куда носите"></textarea></label>
+        <button class="btn" type="button" data-send>Отправить</button></form><div class="done" hidden><h2>Спасибо!</h2><p>Отзыв появится после проверки.</p><button class="btn" type="button" data-close>Готово</button></div></dialog></section>`;
   },
 
   cart() {
@@ -86,6 +101,11 @@ window.Pages = {
       $('.ctl').onclick = e => { const b = e.target.closest('button'); if (b) reel.scrollTo({ left: ((at + +b.dataset.step + s.length) % s.length) * reel.clientWidth, behavior: 'smooth' }); };
     }
     if (p) Tone.follow(reel); else Tone.clear();
+    if (p) {
+      const d = $('.sheet'); $('.torev').onclick = () => $('#revs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      $('.write').onclick = () => { d.querySelector('form').hidden = false; d.querySelector('.done').hidden = true; d.showModal(); };
+      d.onclick = e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); if (e.target.closest('[data-send]')) { d.querySelector('form').reset(); d.querySelector('form').hidden = true; d.querySelector('.done').hidden = false; d.querySelector('.done .btn').focus(); } };
+    }
     if (p) { const upd = () => { const i = $$('[name=vol]').findIndex(r => r.checked); this.last = p.id; this.vol = i; $('.sum').textContent = K.rub(p.volumes[i].price); }; $('.vols').onchange = upd; upd(); }
     if (name === 'catalog') { $('.sels').onchange = e => { const q = Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || '')); q[e.target.dataset.k] = e.target.value; location.hash = K.link('catalog', q); }; const c = $('.chips [aria-current]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - 20; }
     if (name === 'cart') {
