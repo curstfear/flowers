@@ -16,7 +16,7 @@
     back: I('<path d="m14.500 5-7 7 7 7"/>'),  plus: I('<path d="M12 5v14M5 12h14"/>'), minus: I('<path d="M5 12h14"/>'), check: I('<path d="m5 12.500 4.500 4.500L19 7.500"/>'),
     home: I('<path d="M4 11.500 12 4.500l8 7V20h-5.500v-5.500h-5V20H4v-8.500Z"/>'),
      grid: I('<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>'), 
-    pick: I('<path d="M12 3.500c.6 4.600 3.300 7.300 7.900 7.900-4.600.6-7.300 3.300-7.900 7.900-.6-4.600-3.300-7.300-7.900-7.900 4.600-.6 7.300-3.300 7.900-7.900Z"/><path d="M19 16.500v4M17 18.500h4"/>'),
+    user: I('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4.200 3.500-6.500 7.500-6.500s7 2.300 7.500 6.500"/>'),
   };
 
   let all = [], big = false, last = null, forward = false; const pos = {}, fav = new Set(['granat', 'tikhaya-voda', 'vanil-i-kofe', 'lavandovyy-vecher']);
@@ -28,15 +28,15 @@
   const heart = p => `<button class="heart" type="button" data-id="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="${p.name}: в избранное">${icon.heart}</button>`;
   const similar = p => { const n = allNotes(p); return all.filter(x => x !== p).map(x => [x, (x.group === p.group ? 2 : 0) + allNotes(x).filter(k => n.includes(k)).length]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]); };
 
-  const tabs = [['home', 'Главная', 'home'], ['catalog', 'Каталог', 'grid'], ['help', 'Подобрать', 'pick'], ['fav', 'Избранное', 'heart'], ['cart', 'Корзина', 'bag']];
-  const route = () => { const m = location.hash.match(/^#\/([a-z]+)(?:\/([\w-]+))?(?:\?(.*))?$/) || [], q = Object.fromEntries(new URLSearchParams(m[3] || '')); return m[1] === 'p' && get(m[2]) ? { name: 'product', p: get(m[2]), q } : { name: ['catalog', 'help', 'fav', 'cart', 'search'].includes(m[1]) ? m[1] : 'home', q }; };
+  const tabs = [['home', 'Главная', 'home'], ['catalog', 'Каталог', 'grid'], ['cart', 'Корзина', 'bag'], ['profile', 'Профиль', 'user']];
+  const route = () => { const m = location.hash.match(/^#\/([a-z]+)(?:\/([\w-]+))?(?:\?(.*))?$/) || [], q = Object.fromEntries(new URLSearchParams(m[3] || '')); return m[1] === 'p' && get(m[2]) ? { name: 'product', p: get(m[2]), q } : { name: ['catalog', 'help', 'fav', 'cart', 'profile', 'search'].includes(m[1]) ? m[1] : 'home', q }; };
   const top = () => document.body.classList.toggle('scrolled', scrollY > 40);
 
   function draw() {
     const r = route(), { p, name } = r;
     document.body.className = 'v-' + name; document.body.style.cssText = p ? tint(p) : ''; document.title = p ? `${p.name}. Флёр` : 'Флёр. Магазин духов'; document.documentElement.classList.toggle('big', big);
-    app.innerHTML = `<header class="top">${p ? `<a class="ib back" href="${last?.from || '#/catalog'}" data-back aria-label="Назад">${icon.back}</a>` : ''}<a class="logo" href="#/">Флёр</a>
-      <nav class="tabs" aria-label="Разделы">${tabs.map(([k, t, i]) => `<a href="#/${k === 'home' ? '' : k}" ${name === k ? 'aria-current="page"' : ''}>${icon[i]}<span>${t}</span></a>`).join('')}</nav>
+    app.innerHTML = `<header class="top">${p ? `<a class="ib back" href="${last?.from || '#/catalog'}" data-back aria-label="Назад">${icon.back}</a>` : name === 'fav' ? `<a class="ib back" href="#/profile" data-back aria-label="Назад в профиль">${icon.back}</a>` : ''}<a class="logo" href="#/">Флёр</a>
+      <nav class="tabs" aria-label="Разделы">${tabs.map(([k, t, i]) => `<a href="#/${k === 'home' ? '' : k}" ${name === k ? 'aria-current="page"' : name === 'fav' && k === 'profile' ? 'aria-current="true"' : ''}>${icon[i]}<span>${t}</span></a>`).join('')}</nav>
       <div class="tools"><button class="ib aa" type="button" aria-pressed="${big}" aria-label="Крупный текст"><span aria-hidden="true">А<b>А</b></span></button><a class="ib" href="#/search" aria-label="Поиск">${icon.search}</a></div></header>
       <main id="main">${T[name](r)}</main>${T.footer()}`;
     T.after(r); top();

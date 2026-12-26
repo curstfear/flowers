@@ -59,6 +59,12 @@ window.Pages = {
       <div class="total"><p><span>Итого</span><b></b></p><button class="btn" type="button">Оформить заказ</button></div></div>${this.shelf('Вам может понравиться', K.similar(items[0]).filter(p => !items.includes(p)))}`;
   },
   fav() { const K = Kit, l = [...K.fav].map(K.get); return `<header class="ch"><h1>Избранное</h1>${l.length ? `<p>${K.count(l.length)}</p>` : ''}</header>${l.length ? `<div class="grid">${l.map(p => this.card(p)).join('')}</div>` : `<div class="none"><h2>Здесь пока пусто</h2><p>Нажмите на сердечко у аромата, и он появится здесь.</p><a class="btn" href="#/catalog">Посмотреть ароматы</a></div>`}`; },
+  profile() {
+    const K = Kit, l = [...K.fav].map(K.get);
+    return `<div class="me"><h1>Профиль</h1>
+      <a class="favs" href="#/fav"><span class="fh">${K.icon.heart}<b>Избранное</b><em>${l.length ? K.count(l.length) : 'Пока пусто'}</em></span>${l.length ? `<span class="fp">${l.slice(0, 4).map(p => K.pack(p)).join('')}</span>` : ''}</a>
+      <nav class="rows" aria-label="Профиль">${['Мои заказы', 'Адреса доставки', 'Личные данные', 'Помощь'].map(t => `<a href="#/profile" data-mock>${t}${K.icon.back}</a>`).join('')}</nav></div>`;
+  },
   help() {
     const K = Kit;
     return `<header class="ch"><h1>Что вам приятнее?</h1><p>Выберите характер, и мы покажем подходящие духи</p></header><div class="moods">${Object.entries(K.groups).map(([k, g]) => `<a href="${K.link('catalog', { g: k })}">${K.img('photos', k === 'floral' ? 'lavandovyy-vecher' : g.face, '', 1)}<span><b>${g.t}</b>${g.d}</span></a>`).join('')}</div><p class="any"><a class="btn btn-2" href="#/catalog">Не знаю, покажите всё</a></p>`;
